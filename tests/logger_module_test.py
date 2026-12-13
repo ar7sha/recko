@@ -1,5 +1,6 @@
 import subprocess
 import base64
+import re
 
 
 def main():
@@ -19,7 +20,13 @@ def main():
         p.stdin.write(m)
         p.stdin.flush()
         res = p.stdout.read()
-        print(res, type(res))
+        if re.match("/failed:can't open:/", res) != None:
+            if re.match("/ok/", res):
+                return 0
+            else:
+                return "wrrite returns a unexpected string"
+        else:
+            return f"wrrite iternal error: {res}"
 
     print("runing write test...")
     write()

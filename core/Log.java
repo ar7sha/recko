@@ -89,7 +89,7 @@ public final class Log {
 
     public String showLastLine() {
         var pack = "readlast(" + this.name + ")";
-        String a = "edge case founded";
+        String a = "new edge case founded";
         String cache = a;
         try {
             writer.write(pack);
@@ -102,8 +102,6 @@ public final class Log {
         try {
             while (!"ok".equals((a = reader.readLine()))) {
                 switch (a) {
-                    case "ok":
-                        break;
                     default:
                         if (a.startsWith("failed")) {
                             this.error = loggerSideError(a);
